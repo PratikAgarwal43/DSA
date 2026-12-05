@@ -40,9 +40,9 @@ Explanation: You will always arrive at index 3 no matter what. Its maximum jump 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.9 MB  
-**Submitted:** 2026-12-05T05:04:21.125Z  
+**Runtime:** 1 ms (beats 38.93%)  
+**Memory:** 52.1 MB (beats 87.65%)  
+**Submitted:** 2026-12-05T05:04:25.402Z  
 
 ```cpp
 class Solution {
