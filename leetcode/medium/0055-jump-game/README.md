@@ -10,8 +10,6 @@ Return `true` *if you can reach the last index, or* `false` *otherwise*.
 
  
 
-Original
-C++
  **Example 1:** 
 
 ```
@@ -40,22 +38,20 @@ Explanation: You will always arrive at index 3 no matter what. Its maximum jump 
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 38.93%)  
+**Runtime:** 0 ms (beats 100.00%)  
 **Memory:** 52.1 MB (beats 87.65%)  
-**Submitted:** 2026-12-05T05:04:25.402Z  
+**Submitted:** 2026-12-05T05:13:45.833Z  
 
 ```cpp
 class Solution {
 public:
     bool canJump(vector<int>& nums) {
         int n = nums.size();
-        int lastPos = n - 1;
-        for (int i = n - 2; i >= 0; i--) {
-            if ((i + nums[i]) >=lastPos)
-                
-            lastPos = i;
+        int lastPos = n-1;
+        for(int i = n - 2; i>=0; i--){
+            if ((i + nums[i]) >= lastPos) lastPos = i;
         }
-        return lastPos==0;
+        return lastPos == 0;
     }
 };
 ```
