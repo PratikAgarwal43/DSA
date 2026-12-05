@@ -41,8 +41,8 @@ Explanation: You will always arrive at index 3 no matter what. Its maximum jump 
 
 **Language:** C++  
 **Runtime:** 0 ms  
-**Memory:** 8.2 MB  
-**Submitted:** 2026-12-05T05:03:33.123Z  
+**Memory:** 7.9 MB  
+**Submitted:** 2026-12-05T05:04:21.125Z  
 
 ```cpp
 class Solution {
@@ -51,8 +51,8 @@ public:
         int n = nums.size();
         int lastPos = n - 1;
         for (int i = n - 2; i >= 0; i--) {
-            if ((i + nums[i]) < lastPos)
-                return false;
+            if ((i + nums[i]) >=lastPos)
+                
             lastPos = i;
         }
         return lastPos==0;
