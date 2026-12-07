@@ -1,0 +1,11 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int F,C,G;
+	cin >>F >> C >> G;
+	if(F== (C*G)) cout <<"EQUAL";
+	else if(F< (C*G)) cout <<"A";
+	else cout << "B";
+	
+}
