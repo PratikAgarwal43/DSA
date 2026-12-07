@@ -89,66 +89,68 @@ The rider cannot go straight down column $3$. One shortest route is $(1, 3) \to 
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-07T13:47:11.891Z  
+**Submitted:** 2026-12-07T13:47:53.625Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
+
 using namespace std;
 
 int main() {
-	ios::sync_with_stdio(false);
+    ios::sync_with_stdio(false);
     cin.tie(nullptr);
-    
-    int t; 
+
+    int t;
     cin >> t;
-    while(t--){
-        int n,sx,sy,ex,ey,bx,by;
-        cin >> n>>sx>>sy>>ex>>ey>>bx>>by;
-        vector<vector<int>>dist(n+1, vector<int>(n+1,-1));
-        queue<pair<int,int>>q;
+    while (t--) {
+        int n, sx, sy, ex, ey, bx, by;
+        cin >> n >> sx >> sy >> ex >> ey >> bx >> by;
+        vector < vector < int >> dist(n + 1, vector < int > (n + 1, -1));
+        queue < pair < int, int >> q;
         dist[sx][sy] = 0;
-        q.push({sx,sy});
-        int dx[4] = {-1,1,0,0};
-        int dy[4] = {0,0,-1,1};
-        while(!q.empty()){
-            auto [x,y] = q.front();
+        q.push({
+            sx,
+            sy
+        });
+        int dx[4] = {
+            -1,
+            1,
+            0,
+            0
+        };
+        int dy[4] = {
+            0,
+            0,
+            -1,
+            1
+        };
+        while (!q.empty()) {
+            auto[x, y] = q.front();
             q.pop();
-            if (x == ex && y == ey){
+            if (x == ex && y == ey) {
                 break;
             }
-            for(int dir = 0; dir < 4; dir++){
-                int nx = x +dx[dir];
-                int ny = y + dy[dir];
-                if (nx < 1 || nx > n || ny <1 || ny > n) continue;
-                if (nx == bx && ny == by) continue;
-                if (dist[nx][ny] != -1) continue;
-                 dist[nx][ny] = dist[x][y] + 1;
-                q.push({nx, ny});
-            }
-        }
-        
-    }
-
-}
-
-            for (int dir = 0; dir < 4; ++dir) {
+            for (int dir = 0; dir < 4; dir++) {
                 int nx = x + dx[dir];
                 int ny = y + dy[dir];
-
                 if (nx < 1 || nx > n || ny < 1 || ny > n) continue;
                 if (nx == bx && ny == by) continue;
                 if (dist[nx][ny] != -1) continue;
-
                 dist[nx][ny] = dist[x][y] + 1;
-                q.push({nx, ny});
+                q.push({
+                    nx,
+                    ny
+                });
             }
         }
-
         cout << dist[ex][ey] << '\n';
-    }
 
+    }
     return 0;
+
 }
+
+
 ```
 
 ---
