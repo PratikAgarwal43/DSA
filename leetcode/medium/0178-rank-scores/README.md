@@ -64,16 +64,16 @@ Output:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 240 ms (beats 99.02%)  
-**Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-12-12T06:22:34.997Z  
+**Runtime:** 76 ms  
+**Memory:** 0B  
+**Submitted:** 2026-12-12T06:23:10.310Z  
 
 ```sql
 # Write your MySQL query statement beSE
 SELECT score, DENSE_RANK() OVER (
     ORDER BY score DESC
 ) AS 'rank'
-FROM Scores Order by score desc;
+FROM Scores ;
 ```
 
 ---
