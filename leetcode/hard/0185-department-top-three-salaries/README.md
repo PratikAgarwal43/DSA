@@ -105,17 +105,26 @@ In the Sales department:
 ## Solution
 
 **Language:** SQL  
-**Runtime:** 2427 ms (beats 5.01%)  
+**Runtime:** 851 ms (beats 83.31%)  
 **Memory:** 0B (beats 100.00%)  
-**Submitted:** 2026-10-27T06:33:50.657Z  
+**Submitted:** 2026-12-12T06:27:35.245Z  
 
 ```sql
-# Write your MySQL query statement be
-SELECT D.NAME AS Department, E.NAME AS Employee , E.Salary FROM EMPLOYEE E INNER JOIN DEPARTMENT D
-ON E.DEPARTMENTID = D.ID 
-WHERE (
-    SELECT COUNT(DISTINCT(E2.SALARY)) FROM EMPLOYEE E2 WHERE E2.DEPARTMENTID = E.DEPARTMENTID AND E2.SALARY > E.SALARY )<3
+# Write your MySQL query statement below
+select 
+d.name as Department,
+e.name as Employee,
+e.salary as Salary
 
+FROM (
+    SELECT 
+    name,salary, departmentId, DENSE_RANK() OVER (
+        PARTITION BY departmentId
+        Order by salary desc
+
+    )AS salary_rank
+    FROM employee
+) e JOIN Department d on e.departmentId = d.id where e.salary_rank <= 3;
 ```
 
 ---
