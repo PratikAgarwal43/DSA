@@ -1,0 +1,44 @@
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+    // your code goes here
+
+}
+
+
+#include <bits/stdc++.h>
+
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n;
+    if (!(cin >> n)) return 0;
+
+    vector < string > m(n);
+    for (int i = 0; i < n; i++) {
+        cin >> m[i];
+    }
+
+    int cand = 0;
+    for (int i = 1; i < n; i++) {
+        if (m[cand][i] == '1') {
+            cand = i;
+        }
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (i == cand) continue;
+        if (m[cand][i] == '1' || m[i][cand] == '0') {
+            cout << -1 << "\n";
+            return 0;
+        }
+    }
+
+    cout << cand << "\n";
+    return 0;
+}
