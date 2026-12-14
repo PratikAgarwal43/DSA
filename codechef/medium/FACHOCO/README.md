@@ -77,24 +77,24 @@ Chef gives the box of $9$ to one child and the boxes of $4$ and $5$ to the other
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T13:34:58.733Z  
+**Submitted:** 2026-12-14T13:35:00.162Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
+
 using namespace std;
 
 int main() {
-	// your code goes here
-	int A,B,C;
-    cin >> A>>B>>C;
-    if (A + B == C || A + C == B || B + C == A) 
+    // your code goes here
+    int A, B, C;
+    cin >> A >> B >> C;
+    if (A + B == C || A + C == B || B + C == A)
         cout << "YES\n";
     else cout << "NO";
     return 0;
-	
+
 
 }
-
 ```
 
 ---
