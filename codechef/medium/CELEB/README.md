@@ -101,19 +101,9 @@ The diagonal entries are $1$ but are  **ignored**. Persons $0$ and $1$ both know
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-14T13:54:13.657Z  
+**Submitted:** 2026-12-14T13:55:10.313Z  
 
 ```c_cpp
-#include <bits/stdc++.h>
-
-using namespace std;
-
-int main() {
-    // your code goes here
-
-}
-
-
 #include <bits/stdc++.h>
 
 using namespace std;
